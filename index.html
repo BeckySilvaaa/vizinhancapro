@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VizinhançaPro — Talento local, mais perto de você</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Topo / Navegação -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#" class="marca" aria-label="VizinhançaPro Início">
+        <span class="icone-marca" aria-hidden="true">⌂</span>
+        <span>Vizinhança<strong>Pro</strong></span>
+      </a>
+
+      <a href="#diretorio" class="btn-explorar">
+        Explorar serviços <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero-grid">
+        <div class="hero-texto">
+          <span class="badge-ods">ODS 9 · ECONOMIA LOCAL</span>
+          <h1 id="titulo-hero">Talento local,<br>mais perto de você.</h1>
+          <p class="hero-descricao">
+            Encontre profissionais da sua comunidade, conheça seus serviços e
+            prepare seu pedido de orçamento em poucos passos.
+          </p>
+
+          <div class="campo-busca">
+            <span class="lupa" aria-hidden="true">🔍</span>
+            <label for="busca-servico" class="sr-only">Busque por serviço ou profissional</label>
+            <input
+              type="search"
+              id="busca-servico"
+              placeholder="Busque por serviço ou profissional"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <!-- Ilustração vetorial leve estilo linha -->
+        <div class="hero-ilustracao" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="245" cy="145" r="98" stroke="#427256" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <line x1="65" y1="228" x2="325" y2="228" stroke="#9ec9a6" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Casa -->
+            <path d="M95 150L138 114L181 150V228H95V150Z" stroke="#b9dfb9" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="126" y="182" width="24" height="46" stroke="#b9dfb9" stroke-width="2.2"/>
+            <!-- Comércio / Loja -->
+            <path d="M196 130H296V228H196V130Z" stroke="#b9dfb9" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M196 130C196 138 204 142 212 142C220 142 226 138 226 130C226 138 232 142 240 142C248 142 254 138 254 130C254 138 260 142 268 142C276 142 282 138 282 130C282 138 288 142 296 142" stroke="#b9dfb9" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="214" y="182" width="24" height="46" stroke="#b9dfb9" stroke-width="2.2"/>
+            <rect x="256" y="168" width="22" height="22" stroke="#b9dfb9" stroke-width="2.2"/>
+            <!-- Detalhes "+" -->
+            <path d="M188 76V96M178 86H198" stroke="#e4cf9c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M316 154V168M309 161H323" stroke="#e4cf9c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M84 184V196M78 190H90" stroke="#9ec9a6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diretório Local -->
+    <section id="diretorio" class="diretorio" aria-labelledby="titulo-diretorio">
+      <div class="container">
+        <span class="subtitulo-secao">DIRETÓRIO LOCAL</span>
+
+        <div class="cabecalho-diretorio">
+          <h2 id="titulo-diretorio">Encontre um profissional</h2>
+          <span id="contador-profissionais" class="contador">6 profissionais encontrados</span>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar por categoria">
+          <button type="button" class="btn-filtro ativo" data-categoria="todos">Todos</button>
+          <button type="button" class="btn-filtro" data-categoria="manutencao">🛠 Manutenção</button>
+          <button type="button" class="btn-filtro" data-categoria="alimentacao">🍲 Alimentação</button>
+          <button type="button" class="btn-filtro" data-categoria="beleza">✦ Beleza</button>
+          <button type="button" class="btn-filtro" data-categoria="tecnologia">🖥 Tecnologia</button>
+        </div>
+
+        <div id="grade-profissionais" class="grade-profissionais">
+          <!-- Cards preenchidos via JavaScript -->
+        </div>
+
+        <p id="sem-resultados" class="sem-resultados" hidden>
+          Nenhum profissional encontrado para o filtro ou termo pesquisado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>VizinhançaPro · Catálogo demonstrativo com perfis fictícios</span>
+      <button type="button" id="btn-ajuda" class="btn-ajuda" aria-label="Sobre o projeto">?</button>
+    </div>
+  </footer>
+
+  <!-- Modal de Perfil e Solicitação de Orçamento -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+      <button type="button" id="fechar-modal" class="btn-fechar" aria-label="Fechar janela">×</button>
+
+      <div class="modal-foto-wrap">
+        <img id="modal-foto" src="" alt="" class="modal-foto">
+      </div>
+
+      <span id="modal-categoria" class="tag-categoria">Manutenção</span>
+      <h3 id="modal-nome" class="modal-titulo">Carlos Mendes</h3>
+      <p id="modal-descricao" class="modal-descricao"></p>
+
+      <div class="modal-detalhes">
+        <p><strong>Atendimento:</strong> <span id="modal-atendimento"></span></p>
+        <p><strong>Pagamento:</strong> <span id="modal-pagamento"></span></p>
+      </div>
+
+      <hr class="divisor">
+
+      <form id="form-orcamento" novalidate>
+        <h4>Solicitar orçamento</h4>
+        <p class="aviso-simulacao">Simulação: os dados não são enviados nem armazenados.</p>
+
+        <div class="campo-form">
+          <label for="input-telefone">Telefone / WhatsApp</label>
+          <input
+            type="tel"
+            id="input-telefone"
+            name="telefone"
+            placeholder="(11) 99999-9999"
+            maxlength="15"
+          >
+          <small id="erro-telefone" class="msg-erro"></small>
+        </div>
+
+        <div class="campo-form">
+          <label for="input-descricao">Descrição do serviço (mínimo de 20 caracteres)</label>
+          <textarea
+            id="input-descricao"
+            name="descricao"
+            rows="3"
+            placeholder="Descreva o serviço que você precisa..."
+          ></textarea>
+          <small id="erro-descricao" class="msg-erro"></small>
+        </div>
+
+        <div class="campo-form">
+          <label for="select-urgencia">Urgência</label>
+          <select id="select-urgencia" name="urgencia">
+            <option value="Sem pressa">Sem pressa</option>
+            <option value="Nos próximos dias">Nos próximos dias</option>
+            <option value="O quanto antes">O quanto antes</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-confirmar">Enviar solicitação</button>
+        <div id="feedback-orcamento" class="feedback-sucesso" role="status" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
